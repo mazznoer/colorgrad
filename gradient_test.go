@@ -60,6 +60,20 @@ func Test_GetColors(t *testing.T) {
 	})
 }
 
+func Test_GetColors_Single(t *testing.T) {
+	grad, _ := NewGradient().
+		HtmlColors("#f00", "#0f0", "#00f").
+		Build()
+
+	test(t, grad.Colors(1)[0].HexString(), "#ff0000")
+
+	colors := []Color{}
+	for c := range grad.ColorsIter(1) {
+		colors = append(colors, c)
+	}
+	test(t, colors[0].HexString(), "#ff0000")
+}
+
 func Test_SpreadRepeat(t *testing.T) {
 	grad, _ := NewGradient().
 		HtmlColors("#000", "#fff").
