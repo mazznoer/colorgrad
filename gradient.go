@@ -117,6 +117,9 @@ func (g Gradient) ReflectAt(t float64) Color {
 
 // Get n colors evenly spaced across gradient
 func (g Gradient) Colors(count uint) []Color {
+	if count == 1 {
+		return []Color{g.Core.At(g.Min).Clamp()}
+	}
 	d := g.Max - g.Min
 	l := float64(count) - 1
 	colors := make([]Color, count)
